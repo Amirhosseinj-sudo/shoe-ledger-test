@@ -1,8 +1,0 @@
-ledger.db
-config.txt
-api_config.json
-backups/
-archive/
-__pycache__/
-*.db-wal
-*.db-shm
