@@ -3027,6 +3027,20 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         raw = self.rfile.read(int(self.headers.get("Content-Length", 0)))
 
+        if path == "/bale/webhook":
+            try:
+                import bale_webhook
+            except ImportError:
+                return self._json(500, {"ok": False, "errors": ["فایل bale_webhook.py پیدا نشد."]})
+            if not bale_webhook.verify_secret(self.headers):
+                return self._json(403, {"ok": False, "errors": ["Forbidden"]})
+            try:
+                payload = json.loads(raw.decode("utf-8") or "{}")
+                bale_webhook.process_update(payload)
+                return self._json(200, {"ok": True})
+            except Exception as e:
+                return self._json(500, {"ok": False, "errors": [str(e)]})
+
         if path == "/login":
             pw = parse_qs(raw.decode("utf-8", errors="replace")).get("password", [""])[0]
             if hmac.compare_digest(pw, PASSWORD):
