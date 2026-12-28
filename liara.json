@@ -1,0 +1,10 @@
+{
+  "platform": "python",
+  "port": 8000,
+  "disks": [
+    {
+      "name": "data",
+      "mountTo": "/usr/src/app/data"
+    }
+  ]
+}
