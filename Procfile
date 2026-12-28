@@ -1,1 +1,1 @@
-worker: python bale_bot_public.py
+web: python app.py
